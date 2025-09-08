@@ -1,0 +1,204 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif; /* Modern, professional font */
+}
+
+body {
+    transition: all 0.5s ease;
+}
+
+/* Light Mode */
+body.light-mode {
+    background-color: #ffffff;
+    color: #333;  /* Softer dark color for text */
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background-color: #121212;
+    color: #ffffff;  /* Light text color for dark background */
+}
+
+/* Blurred Background (applied to the background only) */
+body.light-mode::before, body.dark-mode::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    z-index: -1; /* Place it behind content */
+    filter: blur(8px);  /* Subtle blur effect */
+}
+
+/* Light Mode background image */
+body.light-mode::before {
+    background-image: url('./image/light.jpg'); /* Correct path for light mode */
+}
+
+/* Dark Mode background image */
+body.dark-mode::before {
+    background-image: url('./image/dark.jpg'); /* Correct path for dark mode */
+}
+
+/* Container */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+/* Header */
+header h1 {
+    font-size: 4.5rem;
+    font-weight: bold;
+    color: #2e86c1; /* Light blue for light mode */
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(46, 134, 193, 0.6); /* Subtle glow for the title */
+    margin-bottom: 20px;
+    animation: fadeIn 2s ease-out;
+}
+
+/* Title Animation */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card Styling */
+.card {
+    background: rgba(255, 255, 255, 0.85); /* Slightly transparent white for light mode */
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.2);
+    animation: slideUp 1s ease-out;
+}
+
+/* Animations for Card */
+@keyframes slideUp {
+    0% {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Form Inputs */
+form input,
+form select,
+form button {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Focused Input Fields */
+form input:focus,
+form select:focus {
+    border-color: #2E86C1;
+    box-shadow: 0 0 8px rgba(46, 134, 193, 0.5);
+}
+
+/* Button Styling */
+form button {
+    background-color: #2E86C1;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Button Hover Effects */
+form button:hover {
+    background-color: #1B4F72;
+}
+
+/* Loading Spinner */
+#loadingSpinner {
+    margin-top: 20px;
+    text-align: center;
+    animation: fadeIn 1s ease-out;
+}
+
+/* Result Container - Professional Predicted House Price Styling */
+#resultContainer h2 {
+    font-size: 3rem;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    text-shadow: 0 0 20px rgba(0, 255, 0, 0.6); /* Glowing text effect */
+    animation: fadeIn 2s ease-out;
+    text-align: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.5); /* Dark overlay for contrast */
+    border-radius: 10px;
+}
+
+/* LKR Formatting */
+#predictedPrice {
+    color: #ff5733;  /* LKR price color */
+    font-size: 3rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 20px rgba(255, 87, 51, 0.6); /* Glowing orange effect */
+}
+
+#resultContainer h2 span {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ff5733;
+}
+
+/* Fancy Animations for Predicted Price */
+@keyframes bouncePrice {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Apply animation to Predicted Price */
+#predictedPrice {
+    animation: bouncePrice 1s ease-out infinite;
+}
+
+/* Dark Mode Styling for Predicted Price */
+body.dark-mode #resultContainer h2 {
+    background: rgba(0, 0, 0, 0.7); /* Darker background for better contrast */
+}
+
+body.dark-mode #predictedPrice {
+    color: #ffcc00; /* LKR price color for dark mode */
+}

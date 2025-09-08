@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏠 Sri Lanka House Price Predictor</title>
+
+    <!-- Linking Bootstrap for styling -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom Styling for the page -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+
+<body class="light-mode" id="body">
+    <div class="container py-5">
+        <!-- Light/Dark Mode Toggle Button -->
+        <div class="d-flex justify-content-end">
+            <button id="modeToggle" class="btn btn-outline-primary">
+                <i id="modeIcon" class="bi bi-moon"></i> Dark Mode
+            </button>
+        </div>
+
+        <!-- Header Title -->
+        <header class="text-center mb-5">
+            <h1 class="display-4 text-primary animated-title">🏠 Sri Lanka House Price Predictor</h1>
+            <p class="lead">Use Machine Learning to predict property prices in Sri Lanka.</p>
+        </header>
+
+        <!-- Prediction Form -->
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card p-4 shadow-lg">
+                    <form id="predictForm">
+                        <!-- Land Size -->
+                        <div class="mb-3">
+                            <label for="land_size" class="form-label">Land Size (perches)</label>
+                            <input type="number" id="land_size" class="form-control" required placeholder="Enter land size in perches">
+                        </div>
+
+                        <!-- House Size -->
+                        <div class="mb-3">
+                            <label for="house_size" class="form-label">House Size (sqft)</label>
+                            <input type="number" id="house_size" class="form-control" required placeholder="Enter house size in sqft">
+                        </div>
+
+                        <!-- Number of Bedrooms -->
+                        <div class="mb-3">
+                            <label for="beds" class="form-label">Bedrooms</label>
+                            <input type="number" id="beds" class="form-control" required placeholder="Enter number of bedrooms">
+                        </div>
+
+                        <!-- Number of Bathrooms -->
+                        <div class="mb-3">
+                            <label for="baths" class="form-label">Bathrooms</label>
+                            <input type="number" id="baths" class="form-control" required placeholder="Enter number of bathrooms">
+                        </div>
+
+                        <!-- Location -->
+                        <div class="mb-3">
+                            <label for="location" class="form-label">Location (district/city)</label>
+                            <input type="text" id="location" class="form-control" required placeholder="Enter location">
+                        </div>
+
+                        <!-- Model Choice -->
+                        <div class="mb-3">
+                            <label for="model_choice" class="form-label">Choose Model</label>
+                            <select class="form-select" id="model_choice">
+                                <option value="Random Forest">Random Forest</option>
+                                <option value="XGBoost">XGBoost</option>
+                            </select>
+                        </div>
+
+                        <!-- Predict Button -->
+                        <button type="submit" id="predictBtn" class="btn btn-primary w-100">Predict Price</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prediction Result -->
+        <div id="resultContainer" class="mt-5 text-center">
+            <h2 class="fade-in">💰 Predicted House Price: <span id="predictedPrice">LKR 0</span></h2>
+        </div>
+
+        <!-- Loading Spinner (Initially Hidden) -->
+        <div id="loadingSpinner" class="d-none text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- JavaScript to handle the form submission and toggle mode -->
+    <script>
+        // Light/Dark Mode Toggle
+        const toggleButton = document.getElementById('modeToggle');
+        const body = document.getElementById('body');
+        const modeIcon = document.getElementById('modeIcon');
+
+        toggleButton.addEventListener('click', () => {
+            if (body.classList.contains('light-mode')) {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+                modeIcon.classList.remove('bi-moon');
+                modeIcon.classList.add('bi-sun');
+                toggleButton.innerHTML = '<i class="bi bi-sun"></i> Light Mode';
+            } else {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                modeIcon.classList.remove('bi-sun');
+                modeIcon.classList.add('bi-moon');
+                toggleButton.innerHTML = '<i class="bi bi-moon"></i> Dark Mode';
+            }
+        });
+
+        // Form Submission Handler
+        const form = document.getElementById('predictForm');
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const predictBtn = document.getElementById('predictBtn');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            predictBtn.disabled = true;
+            loadingSpinner.classList.remove("d-none");
+
+            const data = {
+                land_size: parseFloat(document.getElementById('land_size').value),
+                house_size: parseFloat(document.getElementById('house_size').value),
+                beds: parseInt(document.getElementById('beds').value),
+                baths: parseInt(document.getElementById('baths').value),
+                location: document.getElementById('location').value,
+                model_choice: document.getElementById('model_choice').value
+            };
+
+            const response = await fetch('http://127.0.0.1:5000/predict', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            // Format the predicted price as currency and round it
+            const formattedPrice = new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'LKR',
+                maximumFractionDigits: 0
+            }).format(result.predicted_price);
+
+            // Display the formatted price and hide spinner
+            document.getElementById('predictedPrice').innerText = formattedPrice;
+            loadingSpinner.classList.add("d-none");
+
+            // Enable button after prediction
+            predictBtn.disabled = false;
+            predictBtn.innerText = "Predict Price";
+        });
+    </script>
+</body>
+
+</html>
